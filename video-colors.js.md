@@ -14,7 +14,7 @@
 
 ### videoLayout
 
-&nbsp;&nbsp;`videoLayout` fixes the difference in orientation on mobile compared to desktop. The idea is that the camera is in landscape mode on desktop (the platform Khroma was designed on). However, on mobile, the front camera is portrait. `videoLayout` is updated to reflect the orientation of the camera and is used by `adjustHomepageUtils` to size the video element accordingly.
+&nbsp;&nbsp;`videoLayout` fixes the difference in orientation on mobile compared to desktop. The idea is that the camera is in landscape mode on desktop (the platform Khroma was designed on). However, on mobile, the front camera is portrait. `videoLayout` is updated to reflect the orientation of the camera and is used by `adjustHomepageUtils()` to size the video element accordingly.
 
 ## Video Functions
 
@@ -36,8 +36,11 @@
 ### videoFeed()
 
 &nbsp;&nbsp;This is where the magic happens, the `<video>` element setup in `videoSetup()` gets a stream from the camera. First, the `<video>` element is assigned to `video`. Then, the number of cameras is counted. If the number of cameras is greater than one, it generally has a front and back camera. As such, if it does, `videoLayout` is assigned a value of "portrait" because the front camera will be used. Else, it'll be assigned "landscape" for the back camera. The constraints are declared separately for readability (more info on these can be found [here](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamConstraints)).\
-&nbsp;&nbsp;Finally, [navigator.getUserMedia()](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) is called. If it's successful, the `stream` is assigned to `video`'s srcObject attribute and the video plays. Then, the correct color cross hairs is placed in and `intervalID` is assigned the id of the now called `setInterval` which calls `colorStuff`.
+&nbsp;&nbsp;Finally, [navigator.getUserMedia()](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) is called. If it's successful, the `stream` is assigned to `video`'s srcObject attribute and the video plays. Then, the correct color cross hairs is placed in and `intervalID` is assigned the id of the now called `setInterval()` which calls `colorStuff()`.
 
+### stopInterval()
+
+&nbsp;&nbsp;This is a pretty simple function, all it does is call [clearInterval()](https://developer.mozilla.org/en-US/docs/Web/API/clearInterval) using `intervalID` as the id of the interval. Then, it resets `intervalID` back to its original value of undefined.
 
 ## Color Functions
 
