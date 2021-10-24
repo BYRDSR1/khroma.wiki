@@ -44,3 +44,8 @@
 
 ## Color Functions
 
+### determineDebateableColor()
+
+
+
+
